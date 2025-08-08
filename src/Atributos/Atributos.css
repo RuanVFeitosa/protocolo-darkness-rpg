@@ -1,0 +1,179 @@
+.atributos-container {
+  background: black;
+  color: #fff;
+  min-height: 100vh;
+  padding: 2rem;
+  font-family: sans-serif;
+}
+
+.btn {
+  background-color: #222;
+  border: none;
+  color: white;
+  font-size: 16px;
+  margin: 2px;
+  cursor: pointer;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:hover {
+  background-color: #444;
+}
+
+.titulo-nav {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 2rem;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* Estilo para os links da navegação */
+.titulo-nav a {
+  color: #aaa; /* Cor cinza para links não ativos */
+  text-decoration: none; /* Remove sublinhado */
+  padding: 0.5rem 1rem;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.titulo-nav a:hover {
+  color: #c57fff; /* Cor roxa ao passar o mouse */
+}
+
+.titulo-nav a.ativo {
+  color: #c57fff; /* Cor roxa para link ativo */
+  font-weight: bold;
+}
+
+/* Linha inferior para o link ativo */
+.titulo-nav a.ativo::after {
+  content: '';
+  display: block;
+  height: 2px;
+  background: #c57fff;
+  margin-top: 0.5rem;
+}
+
+/* Remove os estilos padrão de links visitados/não visitados */
+.titulo-nav a:visited,
+.titulo-nav a:link {
+  color: inherit; /* Herda a cor do elemento pai */
+}
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+
+.descricao {
+  flex: 1;
+  min-width: 300px;
+}
+
+.detalhe {
+  margin-top: 1.5rem;
+  background: #222;
+  padding: 1rem;
+  border-left: 4px solid #c57fff;
+}
+
+.detalhe h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  color: #c57fff;
+}
+
+.circulo {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: auto;
+}
+
+.valor-input {
+  width: 40px;
+  height: 40px;
+  text-align: center;
+  background: #222;
+  border: 2px solid #555;
+  border-radius: 50%;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin: 5px 0;
+  padding: 5px;
+}
+
+.valor-input:focus {
+  outline: none;
+  border-color: #c57fff;
+  background: #333;
+}
+
+.atributo-bolha.zerado {
+  background: #ff3e3e;
+  opacity: 0.7;
+}
+
+.erro {
+  color: #ff3e3e;
+}
+
+.btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.atributo-bolha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  background: #333;
+  border-radius: 50%;
+  text-align: center;
+  transform-origin: center center;
+  transition: background 0.3s;
+  cursor: pointer;
+}
+
+.atributo-bolha:hover,
+.atributo-bolha.ativo {
+  background: #c57fff;
+}
+
+.valor {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.sigla {
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.centro {
+  position: absolute;
+  top: 50%;
+  left: 63%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+  font-size: 1rem;
+  text-align: center;
+  color: #c57fff;
+}

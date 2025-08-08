@@ -1,0 +1,294 @@
+/* Estrutura principal */
+.arquetipo-outer-container {
+  position: relative;
+  min-height: 150vh;
+  overflow-x: hidden;
+}
+
+/* Container do background */
+.arquetipo-bg-container {
+    position: fixed;
+    top: 00vh;
+    left: 0;
+    width: 100%;
+    height: 350vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+    transition: background-image 0.8s ease-in-out;
+}
+
+.arquetipo-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+
+.arquetipo-container {
+    min-height: 140vh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    font-family: sans-serif;
+    transition: all 0.5s ease;
+    position: relative;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 0;
+    overflow-x: hidden;
+    /* Impede transbordamento horizontal */
+
+}
+
+.arquetipo-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 1);
+    z-index: 0;
+}
+
+.titulo-nav {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-bottom: 2rem;
+    font-weight: bold;
+    font-size: 1.1rem;
+    position: relative;
+    z-index: 1;
+    padding-top: 1rem;
+}
+
+.titulo-nav a {
+    color: #aaa;
+    text-decoration: none;
+    position: relative;
+}
+
+.titulo-nav a.ativo {
+    color: var(--cor-tema);
+    text-shadow: 0 0 10px var(--cor-tema);
+}
+
+.titulo-nav a::after {
+    content: '';
+    display: block;
+    height: 2px;
+    background: #555;
+    margin-top: 0.5rem;
+}
+
+.titulo-nav a.ativo::after {
+    background: var(--cor-tema);
+}
+
+.carrossel-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 2rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.carrossel-track {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    position: relative;
+}
+
+.arquetipo-item {
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    background: rgba(51, 51, 51, 0.8);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    user-select: none;
+    transform-style: preserve-3d;
+}
+
+.arquetipo-item.ativo {
+    transform: translateX(0) scale(1.2) !important;
+    background: var(--cor-tema);
+    box-shadow: 0 0 25px var(--cor-tema);
+    z-index: 10;
+}
+
+.nome-arquetipo {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    word-break: break-word;
+    transform: translateZ(20px);
+}
+
+/* Efeitos de hover e transição */
+.arquetipo-item:hover {
+    transform: scale(1.05) translateZ(10px);
+}
+
+/* Botões de navegação */
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid white;
+    color: white;
+    font-size: 2rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 20;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-btn:hover {
+    background: var(--cor-tema);
+    border-color: var(--cor-tema);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.esquerda {
+    left: 10px;
+}
+
+.direita {
+    right: 10px;
+}
+
+/* Efeito de transição suave para os itens */
+.arquetipo-item {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.3s ease,
+        background 0.3s ease;
+}
+
+
+.info-arquetipo {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    position: relative;
+    z-index: 1;
+    border-top: 3px solid var(--cor-tema);
+}
+
+.info-arquetipo h2 {
+    color: var(--cor-tema);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px var(--cor-tema);
+    text-align: center;
+}
+
+.descricao-arquetipo {
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.detalhes-arquetipo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.detalhes-arquetipo h3 {
+    color: var(--cor-tema);
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--cor-tema);
+    padding-bottom: 0.3rem;
+}
+
+.vantagens ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.vantagens li {
+    margin-bottom: 0.5rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.vantagens li::before {
+    content: '+';
+    color: var(--cor-tema);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+.desvantagem p::before {
+    content: '-';
+    color: #ff3e3e;
+    margin-right: 0.5rem;
+    font-weight: bold;
+}
+
+.habilidade {
+    grid-column: span 2;
+}
+
+.habilidade p {
+    font-weight: bold;
+    color: var(--cor-tema);
+}
+
+.btn-selecionar {
+    display: block;
+    width: 100%;
+    background: var(--cor-tema);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    margin-top: 2rem;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.btn-selecionar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--cor-tema);
+}
